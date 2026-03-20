@@ -1,0 +1,107 @@
+# making grade book and making it so it can store the subject and score';.'
+grade_book = {}
+
+
+# asking for the name welcoming to personal grade book
+print("Hello this is your personal grade book.")
+name = input("What is your name?: ")
+print("Hello", name, ".")
+
+
+# the loop that is keeping it running
+while True:
+
+
+   # the menu
+   print("Please select an option")
+   print("1. Add scores")
+   print("2. View stats")
+   print("3. View all scores")
+   print("4. Exit/Finish")
+
+
+   try:
+       # get the users option
+       choice = int(input("Choose an option 1-4: "))
+
+
+       # adding new subjects and score
+       if choice == 1:
+           subject = input("What subject?: ")
+           score = float(input("What score did you get? (0-100): "))
+
+
+           # checking if score is good
+           if score > 100 or score < 0:
+               print("invalid score. please enter a score between 0 and 100.")
+               continue
+
+
+           # putting the score and subject into the discionary
+           grade_book[subject] = score
+           print("Score added")
+
+
+       # viewing all the scores
+       elif choice == 2:
+
+
+           # checking if theirs any score
+           if len(grade_book) == 0:
+               print("No scores entered yet")
+               continue
+
+
+           # CAalcuelat INF TOTAL SCORE
+           total = sum(grade_book.values())
+
+
+           # caLCULATING AVETARGE
+           average = total / len(grade_book)
+
+
+           # finding lowest
+           lowest = min(grade_book.values())
+
+
+           # finding highest
+           highest = max(grade_book.values())
+
+
+           # printing the results
+           print("Average:", round(average, 2))
+           print("Lowest score:", lowest)
+           print("Highest score:", highest)
+           print("Total:", total)
+           # making a print is they can see all their results if it doesent show
+           print ("You may need to scroll up/. ")
+
+       # viewing all scores
+       elif choice == 3:
+
+
+           # checking if discionary has anything in it
+           if len(grade_book) == 0:
+               print("No scores recorded")
+           else:
+               print("All Scores:")
+               for subject, score in grade_book.items():
+                   print(subject, ":", score)
+                   print ("You may need to scroll up.")
+
+
+
+       # exits the code
+       elif choice == 4:
+           print("goodbye!")
+           break
+
+
+       # if puts in another option
+       else:
+           print("please input a valid option (1-4)")
+
+
+   # handles invalid input
+   except ValueError:
+       print("please enter a valid number.")
